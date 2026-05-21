@@ -1,0 +1,390 @@
+import { ConnectDb } from "@/models";
+import Product from "@/models/Product";
+const hoodieImages = [
+  "https://picsum.photos/seed/hoodie1/800/800",
+  "https://picsum.photos/seed/hoodie2/800/800",
+  "https://picsum.photos/seed/hoodie3/800/800",
+];
+
+const jeansImages = [
+  "https://picsum.photos/seed/jeans1/800/800",
+  "https://picsum.photos/seed/jeans2/800/800",
+  "https://picsum.photos/seed/jeans3/800/800",
+];
+
+const tshirtImages = [
+  "https://picsum.photos/seed/tshirt1/800/800",
+  "https://picsum.photos/seed/tshirt2/800/800",
+  "https://picsum.photos/seed/tshirt3/800/800",
+];
+
+const jacketImages = [
+  "https://picsum.photos/seed/jacket1/800/800",
+  "https://picsum.photos/seed/jacket2/800/800",
+  "https://picsum.photos/seed/jacket3/800/800",
+];
+
+const sizes = ["S", "M", "L", "XL", "XXL"];
+
+const products = [
+  {
+    name: "Urban Black Hoodie",
+    category: "hoodies",
+    price: 120,
+    quantity: 5,
+    stockThreshold: 3,
+    description: "Premium oversized black hoodie.",
+    images: hoodieImages,
+    coverImage: hoodieImages[0],
+    sizes: ["M", "L", "XL"],
+  },
+  {
+    name: "Classic Grey Hoodie",
+    category: "hoodies",
+    price: 95,
+    quantity: 15,
+    stockThreshold: 5,
+    description: "Soft cotton hoodie with fleece lining.",
+    images: hoodieImages,
+    coverImage: hoodieImages[1],
+    sizes,
+  },
+  {
+    name: "Minimalist White Hoodie",
+    category: "hoodies",
+    price: 110,
+    quantity: 2,
+    stockThreshold: 4,
+    description: "Clean minimal white hoodie.",
+    images: hoodieImages,
+    coverImage: hoodieImages[2],
+    sizes: ["S", "M", "L"],
+  },
+  {
+    name: "Vintage Blue Hoodie",
+    category: "hoodies",
+    price: 130,
+    quantity: 20,
+    stockThreshold: 8,
+    description: "Vintage washed blue hoodie.",
+    images: hoodieImages,
+    coverImage: hoodieImages[0],
+    sizes: ["L", "XL"],
+  },
+  {
+    name: "Streetwear Red Hoodie",
+    category: "hoodies",
+    price: 140,
+    quantity: 7,
+    stockThreshold: 5,
+    description: "Bold red hoodie for streetwear lovers.",
+    images: hoodieImages,
+    coverImage: hoodieImages[1],
+    sizes: ["M", "XL"],
+  },
+
+  {
+    name: "Slim Fit Blue Jeans",
+    category: "jeans",
+    price: 80,
+    quantity: 25,
+    stockThreshold: 10,
+    description: "Comfort stretch slim fit jeans.",
+    images: jeansImages,
+    coverImage: jeansImages[0],
+    sizes: ["30", "32", "34", "36"],
+  },
+  {
+    name: "Distressed Black Jeans",
+    category: "jeans",
+    price: 100,
+    quantity: 6,
+    stockThreshold: 3,
+    description: "Ripped distressed black denim.",
+    images: jeansImages,
+    coverImage: jeansImages[1],
+    sizes: ["32", "34"],
+  },
+  {
+    name: "Regular Wash Jeans",
+    category: "jeans",
+    price: 75,
+    quantity: 18,
+    stockThreshold: 7,
+    description: "Everyday regular fit denim jeans.",
+    images: jeansImages,
+    coverImage: jeansImages[2],
+    sizes: ["28", "30", "32", "34"],
+  },
+  {
+    name: "Baggy Cargo Jeans",
+    category: "jeans",
+    price: 115,
+    quantity: 4,
+    stockThreshold: 6,
+    description: "Relaxed baggy cargo denim.",
+    images: jeansImages,
+    coverImage: jeansImages[0],
+    sizes: ["34", "36", "38"],
+  },
+  {
+    name: "Stone Washed Jeans",
+    category: "jeans",
+    price: 90,
+    quantity: 12,
+    stockThreshold: 5,
+    description: "Stone washed denim with comfort fit.",
+    images: jeansImages,
+    coverImage: jeansImages[1],
+    sizes: ["30", "32", "36"],
+  },
+
+  {
+    name: "Essential White T-Shirt",
+    category: "t-shirts",
+    price: 35,
+    quantity: 40,
+    stockThreshold: 15,
+    description: "Basic white cotton t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[0],
+    sizes,
+  },
+  {
+    name: "Graphic Anime Tee",
+    category: "t-shirts",
+    price: 45,
+    quantity: 9,
+    stockThreshold: 4,
+    description: "Anime inspired graphic t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[1],
+    sizes: ["M", "L", "XL"],
+  },
+  {
+    name: "Oversized Beige Tee",
+    category: "t-shirts",
+    price: 50,
+    quantity: 14,
+    stockThreshold: 6,
+    description: "Relaxed oversized beige tee.",
+    images: tshirtImages,
+    coverImage: tshirtImages[2],
+    sizes: ["L", "XL"],
+  },
+  {
+    name: "Vintage Rock Tee",
+    category: "t-shirts",
+    price: 55,
+    quantity: 3,
+    stockThreshold: 5,
+    description: "Vintage inspired rock band tee.",
+    images: tshirtImages,
+    coverImage: tshirtImages[0],
+    sizes: ["S", "M"],
+  },
+  {
+    name: "Minimal Black Tee",
+    category: "t-shirts",
+    price: 38,
+    quantity: 27,
+    stockThreshold: 10,
+    description: "Premium black t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[1],
+    sizes,
+  },
+
+  {
+    name: "Leather Biker Jacket",
+    category: "jackets",
+    price: 220,
+    quantity: 5,
+    stockThreshold: 2,
+    description: "Classic biker leather jacket.",
+    images: jacketImages,
+    coverImage: jacketImages[0],
+    sizes: ["M", "L", "XL"],
+  },
+  {
+    name: "Puffer Winter Jacket",
+    category: "jackets",
+    price: 180,
+    quantity: 11,
+    stockThreshold: 4,
+    description: "Warm insulated winter jacket.",
+    images: jacketImages,
+    coverImage: jacketImages[1],
+    sizes: ["L", "XL"],
+  },
+  {
+    name: "Denim Jacket",
+    category: "jackets",
+    price: 130,
+    quantity: 16,
+    stockThreshold: 6,
+    description: "Classic blue denim jacket.",
+    images: jacketImages,
+    coverImage: jacketImages[2],
+    sizes,
+  },
+  {
+    name: "Bomber Jacket",
+    category: "jackets",
+    price: 150,
+    quantity: 8,
+    stockThreshold: 4,
+    description: "Streetwear bomber jacket.",
+    images: jacketImages,
+    coverImage: jacketImages[0],
+    sizes: ["M", "L"],
+  },
+  {
+    name: "Windbreaker Jacket",
+    category: "jackets",
+    price: 95,
+    quantity: 21,
+    stockThreshold: 8,
+    description: "Lightweight sporty windbreaker.",
+    images: jacketImages,
+    coverImage: jacketImages[1],
+    sizes: ["S", "M", "L"],
+  },
+
+  // 10 additional mixed products
+
+  {
+    name: "Retro Green Hoodie",
+    category: "hoodies",
+    price: 125,
+    quantity: 9,
+    stockThreshold: 3,
+    description: "Retro green oversized hoodie.",
+    images: hoodieImages,
+    coverImage: hoodieImages[2],
+    sizes: ["M", "XL"],
+  },
+  {
+    name: "Skinny Dark Jeans",
+    category: "jeans",
+    price: 88,
+    quantity: 13,
+    stockThreshold: 5,
+    description: "Dark wash skinny jeans.",
+    images: jeansImages,
+    coverImage: jeansImages[2],
+    sizes: ["30", "32"],
+  },
+  {
+    name: "Sport Performance Tee",
+    category: "t-shirts",
+    price: 42,
+    quantity: 31,
+    stockThreshold: 12,
+    description: "Breathable sports t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[0],
+    sizes,
+  },
+  {
+    name: "Varsity Jacket",
+    category: "jackets",
+    price: 170,
+    quantity: 6,
+    stockThreshold: 2,
+    description: "College style varsity jacket.",
+    images: jacketImages,
+    coverImage: jacketImages[2],
+    sizes: ["L", "XL"],
+  },
+  {
+    name: "Cream Pullover Hoodie",
+    category: "hoodies",
+    price: 118,
+    quantity: 17,
+    stockThreshold: 7,
+    description: "Soft cream colored hoodie.",
+    images: hoodieImages,
+    coverImage: hoodieImages[1],
+    sizes,
+  },
+  {
+    name: "Relaxed Fit Jeans",
+    category: "jeans",
+    price: 92,
+    quantity: 22,
+    stockThreshold: 9,
+    description: "Relaxed fit everyday jeans.",
+    images: jeansImages,
+    coverImage: jeansImages[1],
+    sizes: ["32", "34", "36"],
+  },
+  {
+    name: "Printed Summer Tee",
+    category: "t-shirts",
+    price: 36,
+    quantity: 19,
+    stockThreshold: 8,
+    description: "Lightweight printed t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[2],
+    sizes: ["S", "M", "L"],
+  },
+  {
+    name: "Heavy Duty Parka",
+    category: "jackets",
+    price: 260,
+    quantity: 3,
+    stockThreshold: 2,
+    description: "Extreme cold weather parka.",
+    images: jacketImages,
+    coverImage: jacketImages[0],
+    sizes: ["XL", "XXL"],
+  },
+  {
+    name: "Cropped Hoodie",
+    category: "hoodies",
+    price: 105,
+    quantity: 10,
+    stockThreshold: 4,
+    description: "Modern cropped hoodie style.",
+    images: hoodieImages,
+    coverImage: hoodieImages[0],
+    sizes: ["S", "M"],
+  },
+  {
+    name: "Classic Navy Tee",
+    category: "t-shirts",
+    price: 39,
+    quantity: 24,
+    stockThreshold: 10,
+    description: "Classic navy blue t-shirt.",
+    images: tshirtImages,
+    coverImage: tshirtImages[1],
+    sizes,
+  },
+];
+
+async function seedProducts() {
+  try {
+    await ConnectDb();
+
+    await Product.deleteMany();
+
+    await Product.insertMany(
+      products.map((product) => ({
+        ...product,
+        owner: "661f7f8b9d9f9f9f9f9f9f9f", // replace with a valid user id
+      }))
+    );
+
+    console.log("✅ 30 products seeded successfully");
+
+    process.exit(0);
+  } catch (error) {
+    console.error("❌ Error seeding products:", error);
+    process.exit(1);
+  }
+}
+
+seedProducts();
